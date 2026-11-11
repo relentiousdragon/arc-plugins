@@ -1,0 +1,12 @@
+{
+  "name": "arc-sqlite-adapter",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/runtime.test.js"
+  },
+  "dependencies": {
+    "sql.js": "1.16.0"
+  }
+}

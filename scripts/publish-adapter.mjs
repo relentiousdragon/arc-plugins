@@ -21,6 +21,20 @@ const committedFile = (relativePath) => {
 committedFile(manifestRelative);
 const manifest = JSON.parse(manifestBytes.toString('utf8'));
 if (manifest.kind !== 'host-adapter' || manifest.id !== pluginId || !manifest.runtime?.module || !manifest.runtime?.sha256) throw new Error('The adapter manifest is missing its host runtime metadata.');
+const exportFiles = manifest.export?.files || [];
+if (!Array.isArray(exportFiles) || exportFiles.length > 16) throw new Error('The adapter may declare at most 16 standalone export files.');
+const exportFilePaths = new Set();
+for (const relativePath of exportFiles) {
+  if (typeof relativePath !== 'string' || relativePath.length > 255
+    || !/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(relativePath)
+    || relativePath.split('/').some((part) => !part || part === '.' || part === '..' || part.toLowerCase() === 'node_modules')
+    || ['arc-plugin.json', 'package.json', 'package-lock.json', manifest.runtime.module.toLowerCase()].includes(path.posix.basename(relativePath).toLowerCase())
+    || exportFilePaths.has(relativePath.toLowerCase())) {
+    throw new Error('The adapter declares an unsafe or duplicate standalone export file path.');
+  }
+  exportFilePaths.add(relativePath.toLowerCase());
+  committedFile(`${adapterPath}/${relativePath}`);
+}
 const runtimeRelative = `${adapterPath}/${manifest.runtime.module}`;
 const runtimeBytes = fs.readFileSync(path.join(repoRoot, runtimeRelative));
 committedFile(runtimeRelative);

@@ -188,6 +188,87 @@
           "notice": "The Cargo.lock dependency versions and their applicable license texts are listed in THIRD_PARTY_NOTICES.md alongside this adapter source."
         }
       ]
+    },
+    {
+      "kind": "host-adapter",
+      "id": "arc.sqlite",
+      "name": "SQLite",
+      "version": "1.1.0",
+      "description": "Use a bounded, project scoped SQLite database in ARC studio graphs.",
+      "author": "relentiousdragon",
+      "license": "MIT",
+      "tags": [
+        "database",
+        "sqlite",
+        "storage"
+      ],
+      "arcApiVersion": 1,
+      "minArcStudioVersion": "2026.1.1.1",
+      "commit": "c498b6a0d7aa42e5c383b4ed4026ec6bfdf6a47e",
+      "path": "adapters/sqlite/arc-plugin.json",
+      "sha256": "e4ed2eb695f3a019f8c7b7eab2a03a06f403c41c3bef3df1af8fa1514c940df0",
+      "runtimeSha256": "e781df8edf88e3f1c02e3f39237111121f2f71a7c87a72b53f7a9aab96c22c4d",
+      "nodeTypes": [
+        "arc.sqlite.query",
+        "arc.sqlite.execute",
+        "arc.sqlite.transaction",
+        "arc.sqlite.schema",
+        "arc.sqlite.list-tables"
+      ],
+      "permissions": [
+        {
+          "id": "sqlite.read",
+          "name": "Read database data",
+          "description": "Run read only queries and list tables in the project database."
+        },
+        {
+          "id": "sqlite.write",
+          "name": "Change database data",
+          "description": "Insert, update, replace, or delete project database rows."
+        },
+        {
+          "id": "sqlite.schema",
+          "name": "Change database schema",
+          "description": "Create, alter, or drop database tables, indexes, and views."
+        }
+      ],
+      "settingsSchema": [
+        {
+          "id": "databaseFile",
+          "label": "Database filename",
+          "type": "string",
+          "defaultValue": "arc.sqlite",
+          "required": true,
+          "group": "Storage"
+        },
+        {
+          "id": "timeoutMs",
+          "label": "Query timeout (ms)",
+          "type": "number",
+          "defaultValue": 5000,
+          "min": 500,
+          "max": 10000,
+          "group": "Limits"
+        }
+      ],
+      "thirdPartyNotices": [
+        {
+          "name": "sql.js",
+          "version": "1.16.0",
+          "license": "MIT",
+          "sourceUrl": "https://github.com/sql-js/sql.js/blob/v1.16.0/LICENSE",
+          "notice": "sql.js is SQLite compiled to WebAssembly and is distributed under the MIT License."
+        }
+      ],
+      "runtimeDependencies": [],
+      "npmDependencies": [
+        {
+          "name": "sql.js",
+          "version": "1.16.0"
+        }
+      ],
+      "dependencyLockSha256": "a5b1d88f8ad3e671777e7114a5bf26b4eb9756f770b3d1c339f809c26b81c18b",
+      "dependencyPackageCount": 1
     }
   ]
 }

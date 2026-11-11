@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "kind": "host-adapter",
+  "id": "arc.sqlite",
+  "name": "SQLite",
+  "version": "1.1.0",
+  "minArcStudioVersion": "2026.1.1.1",
+  "description": "Use a bounded, project scoped SQLite database in ARC studio graphs.",
+  "author": "relentiousdragon",
+  "license": "MIT",
+  "tags": [
+    "database",
+    "sqlite",
+    "storage"
+  ],
+  "runtime": {
+    "module": "runtime.js",
+    "execute": "executeSqliteNode",
+    "closeProject": "closeSqliteProject",
+    "sha256": "7ac296363e377f7904cfe198ad2c04a701a7998568faab78d1754f4413cc1be1"
+  },
+  "export": {
+    "files": [
+      "LICENSE"
+    ],
+    "dependencies": {
+      "sql.js": "1.16.0"
+    },
+    "runtimeConfig": {
+      "databaseFile": {
+        "value": "arc.sqlite"
+      },
+      "timeoutMs": {
+        "value": 5000
+      },
+      "__projectDir": {
+        "value": "exported-bot"
+      }
+    }
+  },
+  "thirdPartyNotices": [
+    {
+      "name": "sql.js",
+      "version": "1.16.0",
+      "license": "MIT",
+      "sourceUrl": "https://github.com/sql-js/sql.js/blob/v1.16.0/LICENSE",
+      "notice": "sql.js is SQLite compiled to WebAssembly and is distributed under the MIT License."
+    }
+  ],
+  "permissions": [
+    {
+      "id": "sqlite.read",
+      "name": "Read database data",
+      "description": "Run read only queries and list tables in the project database."
+    },
+    {
+      "id": "sqlite.write",
+      "name": "Change database data",
+      "description": "Insert, update, replace, or delete project database rows."
+    },
+    {
+      "id": "sqlite.schema",
+      "name": "Change database schema",
+      "description": "Create, alter, or drop database tables, indexes, and views."
+    }
+  ],
+  "settingsSchema": [
+    {
+      "id": "databaseFile",
+      "label": "Database filename",
+      "type": "string",
+      "defaultValue": "arc.sqlite",
+      "required": true,
+      "group": "Storage"
+    },
+    {
+      "id": "timeoutMs",
+      "label": "Query timeout (ms)",
+      "type": "number",
+      "defaultValue": 5000,
+      "min": 500,
+      "max": 10000,
+      "group": "Limits"
+    }
+  ],
+  "runtimeDependencies": [],
+  "npmDependencies": [
+    {
+      "name": "sql.js",
+      "version": "1.16.0"
+    }
+  ],
+  "nodes": [
+    {
+      "type": "arc.sqlite.query",
+      "requiredPermission": "sqlite.read",
+      "label": "Query SQL",
+      "category": "SQLite",
+      "description": "Run one read only query with bound parameters and bounded results.",
+      "color": "#36a981",
+      "inputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Starts the read only query when execution reaches this node."
+        },
+        {
+          "id": "sql",
+          "label": "SQL",
+          "type": "string",
+          "description": "One SELECT, WITH, or EXPLAIN statement. Use question mark placeholders for values.",
+          "defaultValue": "SELECT 1 AS value"
+        },
+        {
+          "id": "parameters",
+          "label": "Parameters (JSON array)",
+          "type": "string",
+          "defaultValue": "[]",
+          "description": "JSON array of values bound to question mark placeholders.",
+          "editor": "json"
+        },
+        {
+          "id": "max_rows",
+          "label": "Maximum rows",
+          "type": "number",
+          "description": "Maximum number of rows to return, from 1 to 500.",
+          "defaultValue": 100
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Continues after the query completes, including when its error status reports failure."
+        },
+        {
+          "id": "rows",
+          "label": "Rows (JSON)",
+          "type": "string",
+          "description": "JSON array containing the returned row objects."
+        },
+        {
+          "id": "columns",
+          "label": "Columns (JSON)",
+          "type": "string",
+          "description": "JSON array containing the result column names."
+        },
+        {
+          "id": "row_count",
+          "label": "Rows returned",
+          "type": "number",
+          "description": "Number of rows returned by the query."
+        },
+        {
+          "id": "truncated",
+          "label": "Results truncated",
+          "type": "boolean",
+          "description": "True when more rows matched than the maximum row limit."
+        },
+        {
+          "id": "error",
+          "label": "Error Status",
+          "type": "object",
+          "description": "Operation status object. success is true on success and false on failure. message contains the failure details or is empty on success."
+        }
+      ]
+    },
+    {
+      "type": "arc.sqlite.execute",
+      "requiredPermission": "sqlite.write",
+      "label": "Execute SQL",
+      "category": "SQLite",
+      "description": "Run one insert, update, delete, or replace statement.",
+      "color": "#36a981",
+      "inputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Starts one data change statement when execution reaches this node."
+        },
+        {
+          "id": "sql",
+          "label": "SQL",
+          "type": "string",
+          "description": "One INSERT, UPDATE, DELETE, or REPLACE statement. Use question mark placeholders for values.",
+          "defaultValue": "INSERT INTO users (id, name) VALUES (?, ?)"
+        },
+        {
+          "id": "parameters",
+          "label": "Parameters (JSON array)",
+          "type": "string",
+          "defaultValue": "[]",
+          "description": "JSON array of values bound to question mark placeholders.",
+          "editor": "json"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Continues after the statement completes, including when its error status reports failure."
+        },
+        {
+          "id": "rows",
+          "label": "Returned rows (JSON)",
+          "type": "string",
+          "description": "JSON array of rows returned by a statement with RETURNING, or an empty array."
+        },
+        {
+          "id": "row_count",
+          "label": "Rows returned",
+          "type": "number",
+          "description": "Number of rows returned by the statement."
+        },
+        {
+          "id": "changes",
+          "label": "Rows changed",
+          "type": "number",
+          "description": "Number of database rows changed by the statement."
+        },
+        {
+          "id": "error",
+          "label": "Error Status",
+          "type": "object",
+          "description": "Operation status object. success is true on success and false on failure. message contains the failure details or is empty on success."
+        }
+      ]
+    },
+    {
+      "type": "arc.sqlite.transaction",
+      "requiredPermission": "sqlite.write",
+      "label": "Run Transaction",
+      "category": "SQLite",
+      "description": "Run up to 100 data change statements atomically.",
+      "color": "#36a981",
+      "inputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Starts the transaction when execution reaches this node."
+        },
+        {
+          "id": "statements",
+          "label": "Statements (JSON)",
+          "type": "string",
+          "description": "JSON array of 1 to 100 data change statements. All statements commit together or roll back together.",
+          "defaultValue": "[\n  {\n    \"sql\": \"UPDATE counters SET value = value + 1 WHERE name = ?\",\n    \"parameters\": [\"messages\"]\n  }\n]",
+          "editor": "json"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Continues after the transaction completes, including when its error status reports failure."
+        },
+        {
+          "id": "results",
+          "label": "Results (JSON)",
+          "type": "string",
+          "description": "JSON array of each completed statement's returned rows."
+        },
+        {
+          "id": "statement_count",
+          "label": "Statements completed",
+          "type": "number",
+          "description": "Number of statements committed by the transaction."
+        },
+        {
+          "id": "changes",
+          "label": "Rows changed",
+          "type": "number",
+          "description": "Total number of database rows changed by the transaction."
+        },
+        {
+          "id": "error",
+          "label": "Error Status",
+          "type": "object",
+          "description": "Operation status object. success is true on success and false on failure. message contains the failure details or is empty on success."
+        }
+      ]
+    },
+    {
+      "type": "arc.sqlite.schema",
+      "requiredPermission": "sqlite.schema",
+      "label": "Change Schema",
+      "category": "SQLite",
+      "description": "Run one CREATE, ALTER, or DROP statement.",
+      "color": "#36a981",
+      "inputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Starts the schema change when execution reaches this node."
+        },
+        {
+          "id": "sql",
+          "label": "Schema SQL",
+          "type": "string",
+          "description": "One CREATE, ALTER, or DROP statement.",
+          "defaultValue": "CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, name TEXT NOT NULL)"
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Continues after the schema change completes, including when its error status reports failure."
+        },
+        {
+          "id": "changes",
+          "label": "Rows changed",
+          "type": "number",
+          "description": "Number of data rows changed. Schema changes report zero."
+        },
+        {
+          "id": "error",
+          "label": "Error Status",
+          "type": "object",
+          "description": "Operation status object. success is true on success and false on failure. message contains the failure details or is empty on success."
+        }
+      ]
+    },
+    {
+      "type": "arc.sqlite.list-tables",
+      "requiredPermission": "sqlite.read",
+      "label": "List Tables",
+      "category": "SQLite",
+      "description": "List user tables and views in the project database.",
+      "color": "#36a981",
+      "inputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Starts listing user tables and views when execution reaches this node."
+        }
+      ],
+      "outputs": [
+        {
+          "id": "exec",
+          "label": "Exec",
+          "type": "exec",
+          "description": "Continues after listing tables, including when its error status reports failure."
+        },
+        {
+          "id": "tables",
+          "label": "Tables (JSON)",
+          "type": "string",
+          "description": "JSON array of user table and view names."
+        },
+        {
+          "id": "count",
+          "label": "Count",
+          "type": "number",
+          "description": "Number of tables and views returned."
+        },
+        {
+          "id": "error",
+          "label": "Error Status",
+          "type": "object",
+          "description": "Operation status object. success is true on success and false on failure. message contains the failure details or is empty on success."
+        }
+      ]
+    }
+  ]
+}

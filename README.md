@@ -43,7 +43,7 @@ scripts/
   publish-wasm-adapter.mjs
 ```
 
-The adapter directories in this repository include `arc.mongodb` and `arc.resvg`. Each adapter README describes its build, configuration, and runtime requirements.
+The adapter directories in this repository include `arc.mongodb`, `arc.resvg`, and `arc.sqlite`. Each adapter README describes its build, configuration, and runtime requirements.
 
 ## Create and publish a Function graph pack
 
@@ -87,6 +87,8 @@ node scripts/publish-wasm-adapter.mjs <plugin-id>
 ```
 
 For a host adapter, update `runtime.sha256` to match the runtime file. Use `runtimeDependencies` for packages already supplied by ARC Studio. To ship another npm package, declare its exact name and version in `npmDependencies`, create and commit an npm v2 or v3 `package-lock.json` beside the adapter files, and ensure the lock contains only `registry.npmjs.org` packages with SHA-512 integrity and no install scripts. Direct lockfile dependencies must match the manifest exactly. Then commit the manifest, runtime, and lockfile and run:
+
+List license and notice files required by bot exports in `export.files`. Commit every listed file with the manifest and runtime.
 
 ```sh
 node scripts/publish-adapter.mjs <plugin-id>

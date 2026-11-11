@@ -17,7 +17,7 @@
     "module": "runtime.js",
     "execute": "executeSqliteNode",
     "closeProject": "closeSqliteProject",
-    "sha256": "7ac296363e377f7904cfe198ad2c04a701a7998568faab78d1754f4413cc1be1"
+    "sha256": "e781df8edf88e3f1c02e3f39237111121f2f71a7c87a72b53f7a9aab96c22c4d"
   },
   "export": {
     "files": [

@@ -14,7 +14,7 @@ Use a Function graph pack when it fits. WASM adapters have no filesystem, networ
 
 ## Use a catalog
 
-The ARC Plugin Store rreads `registry.json` from the `main` branch of a public GitHub or GitLab repository. To use another catalog, open **Plugin Store → Change source** and enter that repository's URL. The workspace administrator must confirm that they trust the source.
+The ARC Plugin Store reads `registry.json` from the `main` branch of a public GitHub or GitLab repository. To use another catalog, open **Plugin Store → Change source** and enter that repository's URL. The workspace administrator must confirm that they trust the source.
 
 A catalog is an index, not the plugin itself. Each entry points to an artifact at a specific Git commit and includes a SHA-256 digest. ARC fetches the artifact from that commit and verifies the digest before installation. A digest detects changed or incomplete content, it does not verify the publisher's identity or audit the code.
 

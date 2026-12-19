@@ -34,7 +34,7 @@ function parseJsonArray(value, label, maxItems = 100) {
   const text = String(value ?? '').trim() || '[]';
   if (Buffer.byteLength(text, 'utf8') > MAX_JSON_BYTES) throw new Error(`${label} exceeds the 1 MiB limit.`);
   let parsed;
-  try { parsed = EJSON.parse(text); } catch { throw new Error(`${label} must be a JSON array.`); }
+  try { parsed = mongoDriver?.BSON?.EJSON?.parse(text) ?? JSON.parse(text); } catch { throw new Error(`${label} must be a JSON array.`); }
   if (!Array.isArray(parsed) || parsed.length > maxItems) throw new Error(`${label} must be an array of at most ${maxItems} items.`);
   assertSafeQueryObject(parsed, label);
   return parsed;

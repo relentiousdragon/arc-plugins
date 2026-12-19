@@ -8,7 +8,7 @@ Install **MongoDB** from **Plugin Store → Store**. This is a host adapter: its
 
 Open **Plugin Store → Installed → Settings** for the active project to set the host or Atlas SRV connection, database, optional credentials, TLS, replica set, timeout, and connection pool size. The password is encrypted at rest. Connections are pooled per project.
 
-The MongoDB Node.js driver must be present in the ARC server runtime. ARC does not install packages from the plugin repository.
+The MongoDB Node.js 7.10.1 driver must be present in the ARC server runtime. ARC does not install packages from the plugin repository.
 
 ## Nodes
 

@@ -5,7 +5,7 @@
       "kind": "host-adapter",
       "id": "arc.mongodb",
       "name": "MongoDB",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Connect project graphs to MongoDB with typed CRUD and query nodes.",
       "author": "relentiousdragon",
       "license": "MIT",
@@ -16,10 +16,10 @@
       ],
       "arcApiVersion": 1,
       "minArcStudioVersion": "2026.1.1.1",
-      "commit": "2170ce422485ca3e9c154302540b12b011d20b8a",
+      "commit": "84a274912fb39bdf1ce6d9170472f8fd0c244c85",
       "path": "adapters/mongodb/arc-plugin.json",
-      "sha256": "e9856b4bc2fa89c4ac41127323009b9444cb241366134071936111997720ee98",
-      "runtimeSha256": "63b14cd1da2b2b08f49b874ee464a69e598a7f2b7e5fd41dc7c91789373998af",
+      "sha256": "54761e4acb35ed6d64aaced8afdb686bb19033a05a3317d03aa1f0ee41f55ee0",
+      "runtimeSha256": "d628fec770197d0fea7a099b708e1b0882f0303a13f16f56432ef8bc7f822cdc",
       "nodeTypes": [
         "arc.mongodb.validate-document",
         "arc.mongodb.find-one",
@@ -140,7 +140,7 @@
       "thirdPartyNotices": [
         {
           "name": "MongoDB Node.js Driver",
-          "version": "6.22.0",
+          "version": "7.10.1",
           "license": "Apache-2.0",
           "sourceUrl": "https://github.com/mongodb/node-mongodb-native/blob/main/LICENSE.md",
           "notice": "MongoDB Node.js Driver is distributed under the Apache License 2.0."

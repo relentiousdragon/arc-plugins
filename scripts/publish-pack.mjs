@@ -35,7 +35,7 @@ if ((Array.isArray(pack.permissions) && pack.permissions.length) || (Array.isArr
 }
 
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).trim();
-if (!/^[a-f0-9]{40}$/i.test(commit)) throw new Error('Could not read the plugin repository commit.');
+if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/i.test(commit)) throw new Error('Could not read the plugin repository commit.');
 const sha256 = crypto.createHash('sha256').update(packBytes).digest('hex');
 const registryPath = path.join(repoRoot, 'registry.json');
 const registry = JSON.parse(fs.readFileSync(registryPath, 'utf8'));

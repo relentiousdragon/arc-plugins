@@ -96,6 +96,12 @@ node scripts/publish-adapter.mjs <plugin-id>
 
 The publisher verifies the committed files and lock, then records the lock digest and package count in `registry.json`. ARC Studio shows direct dependencies and versions in the install review, then installs the pinned tree into that adapter private directory with npm scripts disabled. Host adapter code and its packages still run with the server account OS access, the adapter permission declarations do not sandbox that code.
 
+Host adapter nodes can opt into Offline Simulator by declaring `"simulationSafe": true` on the node in `arc-plugin.json`. ARC Studio runs opted-in nodes for locally imported plugins only while App Debug Mode is enabled.
+Developer Mode must be enabled first to enable App Debug Mode.
+To Enable Develope mode, go to Editor Settings, About tab, Press ALT or OPTION on your keyboard or click the ARC Studio About banner with the version number 10 times to enable Developer Mode.
+App Debug Mode can be found at the bottom of the Canvas tab settings.
+This declaration is the publisher's assertion, not a sandbox. Do not mark nodes that write data or perform network requests as simulation safe.
+
 For example, the IDs in this repository are `arc.resvg` and `arc.mongodb`. Each publisher checks that the adapter files are committed, writes or replaces that plugin's entry in `registry.json`, and pins the entry to the current commit. Review and commit the registry change, then push it. To release an adapter update, increment its manifest version and publish the updated files in a new commit. The old files remain available at the old pinned commit even when the current manifest path changes.
 
 WASM adapters must have no imported host functions and must meet ARC's memory, input, output, and execution limits. Host adapter updates are always manual and require users to review the source and acknowledge installation again.
@@ -115,6 +121,8 @@ The recommended workflow is to run validation in CI and publish deliberately. CI
 ## Licensing
 
 The repository's root `LICENSE` covers only work to which it applies. A plugin may have its own license, include that license in its directory and identify it in the catalog entry. Include third-party notices for bundled dependencies and generated artifacts. The catalog's `license` field is informational and does not replace license files or dependency notices. Make it clear which license covers each part of a plugin.
+
+Publishing a plugin requires a machine readable catalog license and the complete license text. Add `licenseText` to the plugin manifest or registry entry. Add every applicable third-party notice with its full notice text and an HTTPS source URL. ARC Studio shows this information in the Plugin Store before installation.
 
 ## More documentation
 

@@ -8,6 +8,7 @@
   "description": "Connect project graphs to MongoDB with typed CRUD and query nodes.",
   "author": "relentiousdragon",
   "license": "MIT",
+  "licenseTextFile": "LICENSE",
   "tags": [
     "database",
     "mongodb",
@@ -23,7 +24,8 @@
   },
   "export": {
     "files": [
-      "LICENSE"
+      "LICENSE",
+      "THIRD_PARTY_LICENSES/MongodbNodeLicense.txt"
     ],
     "dependencies": {
       "mongodb": "^7.10.1"
@@ -59,7 +61,7 @@
       "version": "7.10.1",
       "license": "Apache-2.0",
       "sourceUrl": "https://github.com/mongodb/node-mongodb-native/blob/main/LICENSE.md",
-      "notice": "MongoDB Node.js Driver is distributed under the Apache License 2.0."
+      "noticeFile": "THIRD_PARTY_LICENSES/MongodbNodeLicense.txt"
     }
   ],
   "permissions": [
@@ -165,6 +167,7 @@
   ],
   "nodes": [
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.validate-document",
       "label": "Validate Document",
       "category": "MongoDB",
@@ -210,6 +213,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.find-one",
       "requiredPermission": "mongodb.read",
       "label": "Find One",
@@ -261,6 +265,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.find-many",
       "requiredPermission": "mongodb.read",
       "label": "Find Many",
@@ -325,6 +330,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.insert-one",
       "requiredPermission": "mongodb.write",
       "label": "Insert One",
@@ -371,6 +377,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.insert-many",
       "requiredPermission": "mongodb.write",
       "label": "Insert Many",
@@ -422,6 +429,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.update-one",
       "requiredPermission": "mongodb.write",
       "label": "Update One",
@@ -491,6 +499,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.update-many",
       "requiredPermission": "mongodb.write",
       "label": "Update Many",
@@ -560,6 +569,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.delete-one",
       "requiredPermission": "mongodb.write",
       "label": "Delete One",
@@ -606,6 +616,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.delete-many",
       "requiredPermission": "mongodb.write",
       "label": "Delete Many",
@@ -652,6 +663,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.count",
       "requiredPermission": "mongodb.read",
       "label": "Count Documents",
@@ -698,6 +710,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.distinct",
       "requiredPermission": "mongodb.read",
       "label": "Distinct Values",
@@ -755,6 +768,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.aggregate",
       "requiredPermission": "mongodb.read",
       "label": "Aggregate",
@@ -812,6 +826,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.create-index",
       "requiredPermission": "mongodb.schema",
       "label": "Create Index",
@@ -865,6 +880,7 @@
       ]
     },
     {
+      "createdAt": "2026-10-19T12:55:50.000Z",
       "type": "arc.mongodb.list-collections",
       "requiredPermission": "mongodb.read",
       "label": "List Collections",

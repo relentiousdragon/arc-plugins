@@ -8,6 +8,13 @@
   "description": "Render bounded SVG input to PNG bytes.",
   "author": "relentiousdragon",
   "license": "MIT",
+  "licenseTextFile": "LICENSE",
+  "export": {
+    "files": [
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md"
+    ]
+  },
   "thirdPartyNotices": [
     {
       "name": "resvg",
@@ -21,7 +28,7 @@
       "version": "Cargo.lock",
       "license": "Per crate",
       "sourceUrl": "https://github.com/relentiousdragon/arc-plugins/blob/main/adapters/resvg/THIRD_PARTY_NOTICES.md",
-      "notice": "The Cargo.lock dependency versions and their applicable license texts are listed in THIRD_PARTY_NOTICES.md alongside this adapter source."
+      "noticeFile": "THIRD_PARTY_NOTICES.md"
     }
   ],
   "adapterApiVersion": 1,
@@ -37,6 +44,7 @@
   },
   "nodes": [
     {
+      "createdAt": "2026-10-19T13:19:42.000Z",
       "type": "arc.resvg.render-svg",
       "label": "Render SVG",
       "category": "Images",

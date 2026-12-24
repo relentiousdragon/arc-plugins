@@ -8,6 +8,7 @@
   "description": "Use a bounded, project scoped SQLite database in ARC studio graphs.",
   "author": "relentiousdragon",
   "license": "MIT",
+  "licenseTextFile": "LICENSE",
   "tags": [
     "database",
     "sqlite",
@@ -21,7 +22,8 @@
   },
   "export": {
     "files": [
-      "LICENSE"
+      "LICENSE",
+      "THIRD_PARTY_LICENSES/SqlJsLicense.txt"
     ],
     "dependencies": {
       "sql.js": "1.16.0"
@@ -44,7 +46,7 @@
       "version": "1.16.0",
       "license": "MIT",
       "sourceUrl": "https://github.com/sql-js/sql.js/blob/v1.16.0/LICENSE",
-      "notice": "sql.js is SQLite compiled to WebAssembly and is distributed under the MIT License."
+      "noticeFile": "THIRD_PARTY_LICENSES/SqlJsLicense.txt"
     }
   ],
   "permissions": [
@@ -92,6 +94,7 @@
   ],
   "nodes": [
     {
+      "createdAt": "2026-11-11T12:58:49.000Z",
       "type": "arc.sqlite.query",
       "requiredPermission": "sqlite.read",
       "label": "Query SQL",
@@ -168,6 +171,7 @@
       ]
     },
     {
+      "createdAt": "2026-11-11T12:58:49.000Z",
       "type": "arc.sqlite.execute",
       "requiredPermission": "sqlite.write",
       "label": "Execute SQL",
@@ -231,6 +235,7 @@
       ]
     },
     {
+      "createdAt": "2026-11-11T12:58:49.000Z",
       "type": "arc.sqlite.transaction",
       "requiredPermission": "sqlite.write",
       "label": "Run Transaction",
@@ -287,6 +292,7 @@
       ]
     },
     {
+      "createdAt": "2026-11-11T12:58:49.000Z",
       "type": "arc.sqlite.schema",
       "requiredPermission": "sqlite.schema",
       "label": "Change Schema",
@@ -330,6 +336,7 @@
       ]
     },
     {
+      "createdAt": "2026-11-11T12:58:49.000Z",
       "type": "arc.sqlite.list-tables",
       "requiredPermission": "sqlite.read",
       "label": "List Tables",
